@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinterest Pins Studio & Creator</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700;1,900&family=Dancing+Script:wght@600;700&family=Caveat:wght@600;700&family=Sacramento&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <i class="fa-brands fa-pinterest pinterest-logo"></i>
+                <div>
+                    <h1>Pinterest Pins Studio</h1>
+                    <p>Dynamic Geometric Board Editor • 2:3 Ratio (1000x1500px)</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="add-pin-header-btn" class="btn btn-primary btn-sm">
+                    <i class="fa-solid fa-plus"></i> Add New Pin
+                </button>
+                <button id="theme-toggle" class="btn-icon" title="Toggle Theme">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- Editor Sidebar Panel -->
+        <section class="editor-sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-sliders"></i> Pin Settings</h2>
+                <p>Customize the selected pin's details, upload images, or choose preset captions.</p>
+            </div>
+            
+            <div class="editor-tabs">
+                <button class="tab-btn active" data-tab="content-tab">Content</button>
+                <button class="tab-btn" data-tab="style-tab">Design & Presets</button>
+                <button class="tab-btn" data-tab="ideas-tab">Ideas Library</button>
+            </div>
+
+            <!-- Content Tab -->
+            <div class="tab-content active" id="content-tab">
+                <div class="form-group">
+                    <label for="pin-selector">Select Pin to Customize:</label>
+                    <select id="pin-selector">
+                        <!-- Dynamic Options populated by JS -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="top-header-input">Top Header Title (Required):</label>
+                    <input type="text" id="top-header-input" value="ASSIGNMENT" placeholder="Must contain 'ASSIGNMENT'">
+                    <span class="input-hint">Top header text must include "ASSIGNMENT" to comply with requirements.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="title-input">Main Bold Title:</label>
+                    <input type="text" id="title-input" placeholder="e.g. Summer Outfits:">
+                </div>
+
+                <div class="form-group">
+                    <label for="script-title-input">Script Accent Title:</label>
+                    <input type="text" id="script-title-input" placeholder="e.g. Latest Trends">
+                </div>
+
+                <div class="form-group">
+                    <label for="description-input">Description Text:</label>
+                    <textarea id="description-input" rows="3" placeholder="Enter description..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="handle-input">Branding Handle / URL:</label>
+                    <input type="text" id="handle-input" placeholder="e.g. @reallygreatsite">
+                </div>
+
+                <div class="form-divider">Image Assets</div>
+
+                <div class="form-group">
+                    <label for="main-image-upload">Upload Main Image (Bottom-Right):</label>
+                    <input type="file" id="main-image-upload" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label for="inset-1-upload">Upload Inset Image 1 (Left Square):</label>
+                    <input type="file" id="inset-1-upload" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label for="inset-2-upload">Upload Inset Image 2 (Right Square):</label>
+                    <input type="file" id="inset-2-upload" accept="image/*">
+                </div>
+            </div>
+
+            <!-- Style Tab -->
+            <div class="tab-content" id="style-tab">
+                <div class="form-divider">Preset Color Themes</div>
+                <div class="presets-container">
+                    <button class="preset-theme-btn" data-theme-primary="#3E5340" data-theme-secondary="#B58D3D" data-theme-bg="#F7F5EE">
+                        <span class="preset-dot" style="background-color: #3E5340;"></span>
+                        <span class="preset-dot" style="background-color: #B58D3D;"></span>
+                        <span class="preset-dot" style="background-color: #F7F5EE; border:1px solid #ccc;"></span>
+                        Forest Green & Gold
+                    </button>
+                    <button class="preset-theme-btn" data-theme-primary="#B35D3E" data-theme-secondary="#DDA15E" data-theme-bg="#FEFAE0">
+                        <span class="preset-dot" style="background-color: #B35D3E;"></span>
+                        <span class="preset-dot" style="background-color: #DDA15E;"></span>
+                        <span class="preset-dot" style="background-color: #FEFAE0; border:1px solid #ccc;"></span>
+                        Terracotta & Sand
+                    </button>
+                    <button class="preset-theme-btn" data-theme-primary="#2E3944" data-theme-secondary="#E60023" data-theme-bg="#F0F2F5">
+                        <span class="preset-dot" style="background-color: #2E3944;"></span>
+                        <span class="preset-dot" style="background-color: #E60023;"></span>
+                        <span class="preset-dot" style="background-color: #F0F2F5; border:1px solid #ccc;"></span>
+                        Charcoal & Crimson
+                    </button>
+                    <button class="preset-theme-btn" data-theme-primary="#5A3E53" data-theme-secondary="#C292A1" data-theme-bg="#FAF5F7">
+                        <span class="preset-dot" style="background-color: #5A3E53;"></span>
+                        <span class="preset-dot" style="background-color: #C292A1;"></span>
+                        <span class="preset-dot" style="background-color: #FAF5F7; border:1px solid #ccc;"></span>
+                        Dusty Plum & Lavender
+                    </button>
+                </div>
+
+                <div class="form-divider">Custom Colors</div>
+                <div class="form-group">
+                    <label for="color-primary">Primary Theme Color:</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="color-primary" value="#3E5340">
+                        <input type="text" id="color-primary-text" value="#3E5340">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="color-secondary">Secondary Accent:</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="color-secondary" value="#B58D3D">
+                        <input type="text" id="color-secondary-text" value="#B58D3D">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="color-bg">Background Canvas Color:</label>
+                    <div class="color-picker-wrapper">
+                        <input type="color" id="color-bg" value="#F7F5EE">
+                        <input type="text" id="color-bg-text" value="#F7F5EE">
+                    </div>
+                </div>
+
+                <div class="form-divider">Typography</div>
+                <div class="form-group">
+                    <label for="title-font-selector">Title Font Family:</label>
+                    <select id="title-font-selector">
+                        <option value="'Outfit', sans-serif">Outfit (Modern Bold)</option>
+                        <option value="'Playfair Display', serif">Playfair Display (Heavy Serif)</option>
+                        <option value="'Inter', sans-serif">Inter (Clean Editorial)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="script-font-selector">Script Font Family:</label>
+                    <select id="script-font-selector">
+                        <option value="'Dancing Script', cursive">Dancing Script</option>
+                        <option value="'Caveat', cursive">Caveat (Handwritten)</option>
+                        <option value="'Sacramento', cursive">Sacramento (Elegant Loop)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="title-size-slider">Title Font Size: <span id="size-val">34px</span></label>
+                    <input type="range" id="title-size-slider" min="26" max="44" value="34">
+                </div>
+            </div>
+
+            <!-- Ideas Tab -->
+            <div class="tab-content" id="ideas-tab">
+                <p class="tab-intro">Click any preset below to instantly copy pre-made headings and descriptions to your active pin!</p>
+                
+                <div class="idea-category">
+                    <h3>🌅 Travel & Adventure</h3>
+                    <div class="idea-item" data-title="The Ultimate Guide:" data-script="Jaipur Forts" data-desc="A complete travel itinerary covering the historic palaces, ticket pricing, and photo spots in Jaipur." data-handle="@travelguide">
+                        <strong>The Ultimate Guide: Jaipur Forts</strong>
+                        <p>Perfect for itineraries and sightseeing checklists.</p>
+                    </div>
+                    <div class="idea-item" data-title="Exploring the Golden" data-script="Desert Dunes" data-desc="Tips for booking camel safaris, stargazing, and packing essentials for desert camping." data-handle="@adventurelife">
+                        <strong>Exploring the Golden Desert Dunes</strong>
+                        <p>Perfect for desert safaris and outdoorsy travel.</p>
+                    </div>
+                </div>
+
+                <div class="idea-category">
+                    <h3>💼 Career & Personal Growth</h3>
+                    <div class="idea-item" data-title="5 Key Skills for" data-script="Tech Professionals" data-desc="Master these technical and communication competencies to stand out in a competitive job market." data-handle="@careerinsights">
+                        <strong>5 Key Skills for Tech Professionals</strong>
+                        <p>Great for LinkedIn growth and professional lists.</p>
+                    </div>
+                    <div class="idea-item" data-title="How to Manage Your" data-script="Time Wisely" data-desc="Simple productivity frameworks and calendar batching systems to achieve work-life balance." data-handle="@mindfulhabits">
+                        <strong>How to Manage Your Time Wisely</strong>
+                        <p>Great for planning, productivity, and organization tips.</p>
+                    </div>
+                </div>
+
+                <div class="idea-category">
+                    <h3>🌿 Lifestyle & Fashion</h3>
+                    <div class="idea-item" data-title="Capsule Wardrobe:" data-script="Summer Essentials" data-desc="Stay ahead of the curve with our curated selection of breeziest shapes and neutral tones." data-handle="@stylespot">
+                        <strong>Capsule Wardrobe: Summer Essentials</strong>
+                        <p>Perfect for fashion grids and aesthetic mood boards.</p>
+                    </div>
+                    <div class="idea-item" data-title="A Beginner's Guide to" data-script="Healthy Smoothies" data-desc="Quick and delicious smoothie recipes packed with vitamins to kickstart your mornings." data-handle="@wellnessbite">
+                        <strong>A Beginner's Guide to Healthy Smoothies</strong>
+                        <p>Perfect for recipes, food guides, and wellness tips.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-actions">
+                <button id="download-selected-btn" class="btn btn-primary btn-full">
+                    <i class="fa-solid fa-download"></i> Download Selected (1000x1500)
+                </button>
+                <button id="delete-selected-btn" class="btn btn-secondary btn-full" style="margin-top: 0.5rem; background-color: rgba(230,0,35,0.05); border-color: rgba(230,0,35,0.2); color: #FF4D4D;">
+                    <i class="fa-solid fa-trash"></i> Delete Selected Pin
+                </button>
+            </div>
+        </section>
+
+        <!-- Pins Showcase Grid -->
+        <section class="showcase-area">
+            <div class="section-title">
+                <h2>Your Design Board</h2>
+                <div class="grid-actions">
+                    <button id="add-pin-grid-btn" class="btn btn-secondary">
+                        <i class="fa-solid fa-plus"></i> Add Pin
+                    </button>
+                    <button id="download-all-btn" class="btn btn-secondary">
+                        <i class="fa-solid fa-file-export"></i> Download All Pins
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic grid container where pins are rendered -->
+            <div class="pins-grid" id="pins-container"></div>
+        </section>
+    </main>
+
+    <!-- Overlay loader for generating exports -->
+    <div id="export-overlay" class="export-loader-overlay">
+        <div class="loader-content">
+            <div class="spinner"></div>
+            <h3>Generating High-Resolution Image...</h3>
+            <p>Rendering pin in high definition (1000 x 1500px). Please wait...</p>
+        </div>
+    </div>
+
+    <!-- Include html2canvas library for client side image downloads -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Custom Application Javascript -->
+    <script src="app.js"></script>
+</body>
+</html>
